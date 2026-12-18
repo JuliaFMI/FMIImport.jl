@@ -38,8 +38,7 @@ function statusGetDerivatives(_c::Ptr{Cvoid}, derivatives::Ptr{Cdouble}, nx::Csi
     )
 end
 
-fieldGetDerivatives =
-    isa(fmu, FMU2) ? :cGetDerivatives : :cGetContinuousStateDerivatives
+fieldGetDerivatives = isa(fmu, FMU2) ? :cGetDerivatives : :cGetContinuousStateDerivatives
 STATUS_ORIGINAL[] = getfield(fmu, fieldGetDerivatives)
 setfield!(
     fmu,
@@ -48,7 +47,7 @@ setfield!(
         statusGetDerivatives,
         typeof(fmi2StatusOK),
         (Ptr{Cvoid}, Ptr{Cdouble}, Csize_t)
-    )
+    ),
 )
 
 simulate = function (range, status)
