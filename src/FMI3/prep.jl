@@ -221,6 +221,9 @@ function prepareSolveFMU(
 
     end
 
+    # failures (discard, error) of a previous simulation or during preparation don't terminate this one
+    c.termSim = false
+
     return c, x0
 end
 function prepareSolveFMU(fmu::FMU3, c::Union{Nothing,FMU3Instance}, type::Symbol; kwargs...)

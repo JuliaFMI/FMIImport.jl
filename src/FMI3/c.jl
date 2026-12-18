@@ -256,7 +256,14 @@ end
 function checkStatus(c::FMU3Instance, status::fmi3Status)
     @assert (status != fmi3StatusWarning) || !c.fmu.executionConfig.assertOnWarning "Assert on `fmi3StatusWarning`. See stack for errors."
 
-    if status == fmi3StatusError
+    if isStatusDiscard(c, status)
+        c.termSim = true
+    end
+
+    if status == fmi3StatusDiscard
+        @assert !c.fmu.executionConfig.assertOnDiscard "Assert on `fmi3StatusDiscard`. See stack for errors."
+
+    elseif status == fmi3StatusError
         c.state = fmi3InstanceStateError
         @assert !c.fmu.executionConfig.assertOnError "Assert on `fmi3StatusError`. See stack for errors."
 

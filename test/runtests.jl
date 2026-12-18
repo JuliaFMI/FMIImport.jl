@@ -170,6 +170,11 @@ function runtestsCommon(exportingTool)
                         include("sim_ME.jl")
                     end
 
+                    @info "ME Simulation: Status handling (sim_ME_status.jl)"
+                    @testset "ME Simulation: Status handling" begin
+                        include("sim_ME_status.jl")
+                    end
+
                     @info "ME Simulation (sim_ME_bb.jl)"
                     @testset "ME Simulation: Bouncing Ball" begin
                         include("sim_ME_bb.jl")
