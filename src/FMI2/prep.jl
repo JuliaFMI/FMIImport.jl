@@ -236,6 +236,9 @@ function prepareSolveFMU(
         setTime(c, t_start)
     end
 
+    # failures (discard, error) of a previous simulation or during preparation don't terminate this one
+    c.termSim = false
+
     return c, x0
 end
 function prepareSolveFMU(

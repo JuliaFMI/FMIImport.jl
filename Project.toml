@@ -22,7 +22,7 @@ SparseArraysExt = ["SparseArrays"]
 
 [compat]
 Downloads = "1"
-FMIBase = "1.6.2"
+FMIBase = "1.6.5"
 FMIZoo = "1"
 Libdl = "1"
 LinearAlgebra = "1"
